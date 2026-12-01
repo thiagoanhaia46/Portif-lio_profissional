@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thiago Silva | Desenvolvedor Web & Estudante de TI</title>
+  
+  <!-- Fonte moderna do Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --fundo: #0f172a;
+      --cartao: #1e293b;
+      --borda: #334155;
+      --texto-principal: #f8fafc;
+      --texto-secundario: #94a3b8;
+      --destaque: #38bdf8;
+      --destaque-hover: #0284c7;
+    }
+
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background-color: var(--fundo);
+      color: var(--texto-principal);
+      line-height: 1.6;
+    }
+
+    /* Navegação Superior */
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      padding: 18px;
+      background-color: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--borda);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav a {
+      color: var(--texto-secundario);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--destaque);
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 48px auto;
+      padding: 0 20px;
+    }
+
+    /* Cabeçalho / Hero */
+    header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .avatar-container {
+      display: inline-block;
+      position: relative;
+      width: 145px;
+      height: 145px;
+      margin-bottom: 20px;
+    }
+
+    .avatar-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 0 25px rgba(56, 189, 248, 0.35);
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin: 0 0 8px 0;
+      letter-spacing: -0.5px;
+    }
+
+    h1 span {
+      color: var(--destaque);
+    }
+
+    .subtitulo {
+      margin: 0 auto 20px auto;
+      color: var(--texto-secundario);
+      font-size: 1.05rem;
+      max-width: 540px;
+    }
+
+    /* Cartões / Seções */
+    section {
+      background-color: var(--cartao);
+      border: 1px solid var(--borda);
+      padding: 28px;
+      margin-bottom: 24px;
+      border-radius: 16px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    section:hover {
+      transform: translateY(-3px);
+      border-color: var(--destaque);
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 1.3rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--texto-principal);
+    }
+
+    p {
+      color: var(--texto-secundario);
+      margin-bottom: 0;
+    }
+
+    /* Tags de Habilidades */
+    .habilidades {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .habilidades span {
+      background-color: rgba(56, 189, 248, 0.1);
+      color: var(--destaque);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    /* Card de Projeto */
+    .projeto-card {
+      background-color: var(--fundo);
+      border: 1px solid var(--borda);
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 16px;
+    }
+
+    .projeto-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .projeto-header h3 {
+      margin: 0;
+      font-size: 1.15rem;
+      color: var(--texto-principal);
+    }
+
+    .tag-tech {
+      font-size: 12px;
+      background-color: #334155;
+      color: #e2e8f0;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .projeto-acoes {
+      margin-top: 16px;
+    }
+
+    /* Botões e Links */
+    .acoes-contato {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--destaque);
+      color: #0f172a;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    .btn:hover {
+      background-color: var(--destaque-hover);
+      color: #ffffff;
+    }
+
+    .btn-secundario {
+      background-color: transparent;
+      color: var(--texto-principal);
+      border: 1px solid var(--borda);
+    }
+
+    .btn-secundario:hover {
+      background-color: var(--borda);
+    }
+
+    #mensagem {
+      margin-top: 14px;
+      color: #4ade80;
+      font-weight: 500;
+      font-size: 14px;
+      min-height: 22px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--texto-secundario);
+      font-size: 14px;
+      margin-top: 48px;
+      padding-bottom: 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#sobre">Sobre</a>
+    <a href="#habilidades">Habilidades</a>
+    <a href="#projetos">Projetos</a>
+    <a href="#contato">Contato</a>
+  </nav>
+
+  <main class="container">
+    <header>
+      <div class="avatar-container">
+        <img src="foto profissional.webp" alt="Thiago Silva" class="avatar-img">
+      </div>
+      <h1>Olá, eu sou <span>Thiago Silva</span></h1>
+      <p class="subtitulo">Desenvolvedor Web & Estudante de TI focado em criar interfaces modernas, páginas interativas e projetos práticos.</p>
+    </header>
+
+    <section id="sobre">
+      <h2>👨‍💻 Sobre mim</h2>
+      <p>
+        Sou estudante de Tecnologia da Informação e apaixonado por desenvolvimento web. Estou sempre praticando e construindo novos projetos para aprimorar minhas habilidades em programação, design de interfaces e lógica de jogos no navegador.
+      </p>
+    </section>
+
+    <section id="habilidades">
+      <h2>🚀 Habilidades</h2>
+      <div class="habilidades">
+        <span>Portugol</span>
+        <span>HTML</span>
+        <span>Lógica de Programação</span>
+        <span>GitHub</span>
+      </div>
+    </section>
+
+    <section id="projetos">
+      <h2>💻 Projetos</h2>
+
+      <!-- Projeto 1: Site Venda do GTA -->
+      <div class="projeto-card">
+        <div class="projeto-header">
+          <h3>Site Venda do GTA</h3>
+          <span class="tag-tech">HTML • CSS</span>
+        </div>
+        <p>Página de vendas e apresentação temática desenvolvida com layout responsivo e foco na experiência visual do usuário.</p>
+        <div class="projeto-acoes">
+          <a href="https://thiago-silva201.github.io/GTA-6/#inicio" target="_blank" rel="noopener noreferrer" class="btn">
+            Abrir Projeto ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- Projeto 2: Jogo do Mine -->
+      <div class="projeto-card">
+        <div class="projeto-header">
+          <h3>Jogo do Mine</h3>
+          <span class="tag-tech">HTML • CSS • JS</span>
+        </div>
+        <p>Jogo interativo inspirado em Minecraft desenvolvido diretamente para rodar no navegador.</p>
+        <div class="projeto-acoes">
+          <a href="https://thiago-silva201.github.io/MINECRAFT-FIGHT/" target="_blank" rel="noopener noreferrer" class="btn">
+            Jogar Agora ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato">
+      <h2>📬 Contato</h2>
+      <p>Quer acompanhar minha evolução ou trocar uma ideia sobre tecnologia? Acesse meu perfil ou deixe um salve!</p>
+      
+      <div class="acoes-contato">
+        <a href="https://github.com/Thiago-Silva201" target="_blank" rel="noopener noreferrer" class="btn">
+          Acessar meu GitHub ↗
+        </a>
+        <button class="btn btn-secundario" onclick="mostrarMensagem()">
+          Deixar um salve 👋
+        </button>
+      </div>
+      
+      <p id="mensagem"></p>
+    </section>
+
+    <footer>
+      <p>Desenvolvido por Thiago Silva • 2026</p>
+    </footer>
+  </main>
+
+  <script>
+    function mostrarMensagem() {
+      const msg = document.getElementById("mensagem");
+      msg.textContent = "Valeu por visitar meu portfólio! Sinta-se à vontade para explorar meu GitHub.";
+    }
+  </script>
+</body>
+</html>
